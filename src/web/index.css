@@ -1,0 +1,205 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* 主题：键帽（2026-11-30 用户选定，替换原来的"值班台"）
+   键盘和机房的感觉：纯灰黑白，没有彩色按钮；层次靠灰度的深浅，不靠阴影。
+   Geist 走西文和数字，中文回退系统字体；Geist Mono 用在地址、验证码、时间和数量上。
+   招牌细节是"键帽"（.keycap），只用在验证码、匿名地址和读信区空着时的信封插图上，别处不用。
+   标志是藏青色块（--brand）里的白色图形，不是键帽；藏青只用在标志上。 */
+:root {
+  --radius: 0.5rem;
+  --font-ui:
+    "Geist Variable", ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    sans-serif;
+  --font-code: "Geist Mono Variable", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --background: #fafafa;
+  --foreground: #171717;
+  --card: #ffffff;
+  --card-foreground: #171717;
+  --popover: #ffffff;
+  --popover-foreground: #171717;
+  --primary: #171717;
+  --primary-foreground: #ffffff;
+  --secondary: #f0f0f1;
+  --secondary-foreground: #171717;
+  --muted: #f0f0f1;
+  --muted-foreground: #6e6e6e;
+  --accent: #ececed;
+  --accent-foreground: #171717;
+  --destructive: #b3261e;
+  --destructive-foreground: #ffffff;
+  --border: rgb(23 23 23 / 0.1);
+  --input: rgb(23 23 23 / 0.16);
+  --ring: #171717;
+  --sidebar: #f4f4f5;
+  --sidebar-foreground: #171717;
+  --sidebar-primary: #171717;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e7e7e9;
+  --sidebar-accent-foreground: #171717;
+  --sidebar-border: rgb(23 23 23 / 0.08);
+  --sidebar-ring: #171717;
+  /* 选中项顶边的一线高光，只在深色里看得见 */
+  --highlight: transparent;
+  /* 键帽面的上下两头和底下那圈"厚度"：插图（SVG）用不了渐变背景，直接取这几个颜色 */
+  --keycap-top: #ffffff;
+  --keycap-bottom: #f3f3f4;
+  --keycap-edge: #d4d4d8;
+  --keycap-bg: linear-gradient(to bottom, var(--keycap-top), var(--keycap-bottom));
+  --keycap-border: rgb(0 0 0 / 0.12);
+  --keycap-shadow: inset 0 1px 0 #ffffff, 0 1px 0 rgb(23 23 23 / 0.16);
+  /* 验证码那排大键帽：比基础的键帽厚一点 */
+  --keycap-shadow-lg: inset 0 1px 0 #ffffff, 0 2px 0 var(--keycap-edge), 0 6px 12px rgb(0 0 0 / 0.06);
+  /* 文字的中间一档：比正文浅、比说明文字深，用在已读邮件的发件人和主题上 */
+  --foreground-2: #525252;
+  /* 指示灯的绿："实时"连接通着、设置"已保存"。界面里的彩色只有标志和这几盏小灯 */
+  --live: #16a34a;
+  /* 指示灯的琥珀：设置有改动"未保存" */
+  --unsaved: #d97706;
+  /* 标志色块的藏青；深色底上换成亮一档的蓝，不然看不清 */
+  --brand: #1b3a6b;
+}
+
+.dark {
+  --background: #141415;
+  --foreground: #ededed;
+  --card: #19191b;
+  --card-foreground: #ededed;
+  --popover: #232325;
+  --popover-foreground: #ededed;
+  --primary: #ededed;
+  --primary-foreground: #141415;
+  --secondary: #232325;
+  --secondary-foreground: #ededed;
+  --muted: #232325;
+  --muted-foreground: #8e8e94;
+  --accent: #202022;
+  --accent-foreground: #ededed;
+  --destructive: #f2776b;
+  --destructive-foreground: #141415;
+  --border: rgb(237 237 237 / 0.1);
+  --input: rgb(237 237 237 / 0.16);
+  --ring: #ededed;
+  --sidebar: #0f0f10;
+  --sidebar-foreground: #ededed;
+  --sidebar-primary: #ededed;
+  --sidebar-primary-foreground: #141415;
+  --sidebar-accent: #232325;
+  --sidebar-accent-foreground: #ededed;
+  --sidebar-border: rgb(237 237 237 / 0.08);
+  --sidebar-ring: #ededed;
+  --highlight: rgb(255 255 255 / 0.08);
+  --keycap-top: #2b2b2e;
+  --keycap-bottom: #1f1f21;
+  --keycap-edge: #09090a;
+  --keycap-bg: linear-gradient(to bottom, var(--keycap-top), var(--keycap-bottom));
+  --keycap-border: rgb(255 255 255 / 0.06);
+  --keycap-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 1px 0 var(--keycap-edge);
+  --keycap-shadow-lg: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 2px 0 var(--keycap-edge), 0 6px 12px rgb(0 0 0 / 0.35);
+  --foreground-2: #a1a1a6;
+  --live: #4cc38a;
+  --unsaved: #f0a33c;
+  --brand: #4f7fd6;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-foreground-2: var(--foreground-2);
+  --color-live: var(--live);
+  --color-unsaved: var(--unsaved);
+  --color-brand: var(--brand);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: var(--font-ui);
+  --font-mono: var(--font-code);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-ui);
+  }
+  /* Tailwind 4 把按钮的光标改成了箭头；能点的都换回手指（邮件行里铺满整行的按钮例外，见 ROW_BUTTON） */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  /* 图标统一用细一档的线条 */
+  .lucide {
+    stroke-width: 1.5;
+  }
+  /* 元数据（时间、数量、地址等）用等宽字体，扫读时对齐 */
+  .meta-text {
+    font-family: var(--font-code);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  /* 键帽：大小、圆角、字号由用的地方定 */
+  .keycap {
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--keycap-border);
+    background: var(--keycap-bg);
+    box-shadow: var(--keycap-shadow);
+    font-family: var(--font-code);
+    font-weight: 500;
+    line-height: 1;
+  }
+  .keycap-lg {
+    box-shadow: var(--keycap-shadow-lg);
+  }
+
+  /* 安静的滚动区（侧边栏里很多邮箱时用）：平时看不出是个滚动框，鼠标移上去或键盘走进去才显出滚动条。
+     滚动条一直占着位置、只是透明，所以显出来时内容不会跳。 */
+  .quiet-scroll {
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+  .quiet-scroll:hover,
+  .quiet-scroll:focus-within {
+    scrollbar-color: var(--input) transparent;
+  }
+  /* 下面还有内容时，底部渐隐 */
+  .fade-bottom {
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+  }
+}

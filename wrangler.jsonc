@@ -1,0 +1,38 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "senvir-mail-prod",
+  "main": "./src/worker/index.ts",
+  "compatibility_date": "2026-11-20",
+  "observability": { "enabled": true },
+  "upload_source_maps": true,
+  "assets": {
+    "directory": "./dist/client",
+    // 页面是单页应用：没匹配到静态文件的路径都回到 index.html，作为静态资源下发（不计 Worker 请求）
+    "not_found_handling": "single-page-application",
+    // 这些路径先交给 Worker 处理，不被 SPA 回退吞掉
+    "run_worker_first": ["/api/*", "/realtime/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "senvir-mail",
+      "database_id": "6e962961-f116-4c43-bbac-18b5ea966928",
+      "migrations_dir": "drizzle"
+    }
+  ],
+  // 自动清理：每小时跑一轮（见 src/worker/cleanup.ts）
+  "triggers": { "crons": ["23 * * * *"] },
+  // 附件存储（R2）故意不写在这里：没开通 R2 的账号带着它会部署失败。
+  // 账号开通了 R2 的话，`pnpm run deploy` 会自己建桶并接上（见 scripts/deploy.mjs），本地开发默认也带一个模拟的。
+  // 常驻服务：解析邮件、实时推送
+  "durable_objects": {
+    "bindings": [
+      { "name": "REALTIME", "class_name": "RealtimeHub" },
+      { "name": "EXTERNAL", "class_name": "ExternalHub" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["RealtimeHub"] },
+    { "tag": "v2", "new_sqlite_classes": ["ExternalHub"] }
+  ]
+}

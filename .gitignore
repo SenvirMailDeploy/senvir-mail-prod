@@ -1,0 +1,31 @@
+# 依赖与构建产物
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+
+# Wrangler / 本地开发
+.wrangler/
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
+
+# 系统与编辑器
+.DS_Store
+*.log
+.vscode/*
+!.vscode/extensions.json
+.idea/
+# Claude 应用的本机配置（预览等），里面是本机路径
+.claude/
+
+# 本地数据备份（可能含真实邮件内容）
+backups/
+
+# 需求讨论、开发计划和记录、早期实测代码只留在本机，不进仓库（实测日志里有真实邮件内容）
+docs/pm/
+docs/feature-list.md
+docs/research.md
+docs/tech-selection.md
+poc/
